@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d1291d">
+<meta name="description" content="Empanadas, arepas, papas rellenas y pasteles de yuca fresquitos. Pedidos por WhatsApp con un día de anticipación.">
+<title>Fritos Ramírez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálido, de barrio, directo; un vendedor que atiende por WhatsApp
+   IDEA: la vitrina de una fritanga: bandeja dorada sobre mantel rojo
+   PICTURE: plato con empanada, arepa, papa rellena y pastel de yuca, con vapor
+   COLOUR and TYPE: rojo tomate dominante, dorado de fritura, café tostado; Lilita One + Nunito
+   LAYOUT: héroe rojo a todo lo ancho, beneficios, menú en cuadrícula con cantidades, pedido, reglas, pagos */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf1,#1b120b);--ink:light-dark(#2b1709,#fbeedd);--mut:light-dark(#77573f,#cdb196);
+--card:light-dark(#ffffff,#28190f);--line:light-dark(#f0dfc6,#432c1b);--red:light-dark(#d1291d,#9c1c13);
+--redi:light-dark(#b81f14,#ff8a7a);--gold:#ffb81c;--t1:light-dark(#ffe3a3,#4a3214);--t2:light-dark(#ffeec4,#45331a);
+--t3:light-dark(#ffd8b5,#4d2c18);--wa:#128c4a;--ok:light-dark(#0f7a3f,#6fd79c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,6vw,48px);margin-bottom:18px}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:800 17px Nunito,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn svg{width:22px;height:22px;flex:none}
+.wa{background:var(--wa);color:#fff}
+.ghost{border-color:currentColor;background:transparent;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* héroe */
+.hero{background:var(--red);color:#fff6e6;padding-bottom:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(20px,4vw,40px)}
+.logo{display:flex;align-items:center;gap:10px;font:400 26px "Lilita One",sans-serif;text-decoration:none}
+.logo svg{width:52px;height:40px}
+.top a.small{font-weight:800;text-decoration:none;border-bottom:2px solid var(--gold)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:end}
+.tag{display:inline-block;background:var(--gold);color:#2b1709;font-weight:800;padding:6px 14px;border-radius:999px;font-size:14px;margin-bottom:16px}
+.hero h1{font-size:clamp(44px,8vw,84px)}
+.hero h1 span{color:var(--gold)}
+.lead{font-size:18px;max-width:34em;margin:16px 0 24px;opacity:.95}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta .btn{flex:1 1 220px}
+.who{margin:18px 0 clamp(24px,4vw,48px);font-size:15px;opacity:.9}
+.scene{display:block;width:100%;height:auto;align-self:end}
+.steam path{animation:rise 3.2s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:.8s}.steam path:nth-child(3){animation-delay:1.6s}
+@keyframes rise{0%{opacity:0;transform:translateY(14px)}40%{opacity:.85}100%{opacity:0;transform:translateY(-18px)}}
+@media (prefers-reduced-motion:reduce){.steam path{animation:none;opacity:.6}html{scroll-behavior:auto}}
+/* beneficios */
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px}
+@media(min-width:700px){.perks{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.perk{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.perk svg{width:34px;height:34px;color:var(--redi)}
+.perk h3{font-size:22px;margin:10px 0 6px}
+.perk p{margin:0;color:var(--mut)}
+/* menú */
+.chips{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 14px;margin:0 -2px}
+.chip{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 16px Nunito,sans-serif;cursor:pointer}
+.chip b{color:var(--mut);font-weight:700;margin-left:4px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true] b{color:inherit;opacity:.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:14px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}
+.item{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s}
+.item.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.ph{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.ph svg{width:82%;height:auto}.ph img{width:100%;height:100%;object-fit:cover}
+.t-emp{background:var(--t1)}.t-are{background:var(--t2)}.t-pap{background:var(--t3)}
+.qb{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-weight:800;font-size:14px;padding:3px 10px;border-radius:999px}
+.ib{padding:12px 12px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.ib h3{font:800 17px/1.25 Nunito,sans-serif}
+.ib .d{margin:0;color:var(--mut);font-size:14px;line-height:1.35;flex:1}
+.pr{margin:6px 0 8px;font:400 28px "Lilita One",sans-serif;color:var(--redi);white-space:nowrap}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.step button{height:44px;border:0;background:var(--t2);color:var(--ink);font:800 22px Nunito,sans-serif;cursor:pointer}
+.step input{height:44px;border:0;background:var(--card);color:var(--ink);text-align:center;font:800 18px Nunito,sans-serif;width:100%;-moz-appearance:textfield}
+.step input::-webkit-inner-spin-button{-webkit-appearance:none}
+/* pedido */
+.order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px)}
+.box h3{font-size:26px;margin-bottom:12px}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.rows small{display:block;color:var(--mut)}
+.rows .sub{font-weight:800;white-space:nowrap;text-align:right}
+.rows button{width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--mut);font-size:22px;cursor:pointer}
+.empty{color:var(--mut);margin:0}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;flex-wrap:wrap}
+.tot b{font:400 34px "Lilita One",sans-serif;white-space:nowrap}
+.note{margin:12px 0 0;padding:12px 14px;border-radius:14px;font-weight:700;font-size:15px;background:var(--t1)}
+.note.ok{background:transparent;border:2px solid var(--ok);color:var(--ok)}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:800;font-size:15px}
+label span{font-weight:500;color:var(--mut)}
+input,select,textarea{font:500 16px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#send{width:100%}
+#msg{margin:0;color:var(--redi);font-weight:700;min-height:1em}
+/* pasos, reglas, pagos */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;counter-reset:s}
+.steps li{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 22px 22px 76px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:20px;top:20px;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:400 22px "Lilita One",sans-serif}
+.steps b{display:block;font-size:18px}
+.steps ol{padding:0;margin:0}
+.info{background:var(--ink);color:var(--bg)}
+.igrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.rules li{display:flex;gap:12px;font-size:17px}
+.rules svg{flex:none;width:24px;height:24px;color:var(--gold);margin-top:2px}
+.pay{display:grid;gap:12px}
+.pm{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:18px;padding:14px 16px}
+.pm b{display:block;font-size:18px}.pm span{white-space:nowrap;font-size:17px;opacity:.85}
+.cp{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--gold);color:#2b1709;font:800 15px Nunito,sans-serif;cursor:pointer}
+.hrs{margin-top:28px;padding-top:24px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+.hrs p{margin:6px 0 0;opacity:.9}
+.news{background:var(--gold);color:#2b1709}
+.news .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.news p{margin:6px 0 0;font-size:18px;max-width:36em}
+footer{background:var(--red);color:#fff6e6;text-align:center;padding:28px 16px 110px;font-weight:700}
+footer p{margin:4px 0}
+/* barra flotante */
+.bar{position:fixed;left:12px;right:12px;bottom:12px;max-width:620px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--bg);border-radius:20px;padding:10px 10px 10px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);transform:translateY(140%);transition:transform .25s;z-index:5}
+.bar.show{transform:none}
+.bar b{display:block;font-size:17px;white-space:nowrap}.bar small{opacity:.8}
+.bar .btn{min-height:46px;padding:0 18px;background:var(--gold);color:#2b1709;flex:none}
+@media(max-width:860px){.hgrid,.order,.igrid{grid-template-columns:minmax(0,1fr)}.scene{max-width:520px;margin:0 auto}}
+@media(max-width:600px){.perk{padding:16px}.perk h3{font-size:19px}.perk p{font-size:14px}.lead{font-size:17px}.two{grid-template-columns:minmax(0,1fr)}.pr{font-size:24px}.ib h3{font-size:16px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="gFry" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36b"/><stop offset=".55" stop-color="#f0a531"/><stop offset="1" stop-color="#c8731f"/></linearGradient>
+<linearGradient id="gAre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe08f"/><stop offset="1" stop-color="#e3a748"/></linearGradient>
+<radialGradient id="gBall" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#ffdc80"/><stop offset=".6" stop-color="#e99a2e"/><stop offset="1" stop-color="#b8651a"/></radialGradient>
+<symbol id="emp" viewBox="0 0 120 90">
+<ellipse cx="60" cy="80" rx="50" ry="6" fill="#3a1d08" opacity=".2"/>
+<path d="M10 74A50 50 0 0 1 110 74Q60 82 10 74Z" fill="url(#gFry)"/>
+<path d="M14 73A46 46 0 0 1 106 73" fill="none" stroke="#b05f17" stroke-width="6" stroke-linecap="round" stroke-dasharray=".1 9" opacity=".6"/>
+<path d="M30 46Q48 30 74 32" fill="none" stroke="#fff3c4" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+</symbol>
+<symbol id="are" viewBox="0 0 120 90">
+<ellipse cx="60" cy="80" rx="50" ry="6" fill="#3a1d08" opacity=".2"/>
+<ellipse cx="60" cy="56" rx="50" ry="22" fill="#c27a26"/>
+<ellipse cx="60" cy="50" rx="50" ry="22" fill="url(#gAre)"/>
+<g fill="#c9822c" opacity=".7"><circle cx="38" cy="46" r="3"/><circle cx="72" cy="42" r="2.5"/><circle cx="86" cy="55" r="3"/><circle cx="52" cy="60" r="2"/><circle cx="64" cy="52" r="1.8"/></g>
+<ellipse cx="46" cy="40" rx="18" ry="5" fill="#fff6d0" opacity=".5"/>
+</symbol>
+<symbol id="pap" viewBox="0 0 120 90">
+<ellipse cx="60" cy="81" rx="40" ry="6" fill="#3a1d08" opacity=".2"/>
+<ellipse cx="60" cy="48" rx="42" ry="33" fill="url(#gBall)"/>
+<g fill="#a85a16" opacity=".35"><circle cx="40" cy="58" r="2.2"/><circle cx="58" cy="66" r="2"/><circle cx="80" cy="56" r="2.4"/><circle cx="74" cy="34" r="1.8"/><circle cx="88" cy="44" r="2"/><circle cx="48" cy="44" r="1.6"/></g>
+<ellipse cx="46" cy="32" rx="13" ry="7" fill="#fff3c4" opacity=".55"/>
+</symbol>
+<symbol id="pas" viewBox="0 0 120 90">
+<ellipse cx="60" cy="78" rx="48" ry="6" fill="#3a1d08" opacity=".2"/>
+<path d="M8 52C30 18 90 18 112 52C90 78 30 78 8 52Z" fill="url(#gFry)"/>
+<path d="M20 50C42 36 78 36 100 50" fill="none" stroke="#b05f17" stroke-width="3" stroke-dasharray="6 5" opacity=".5"/>
+<path d="M34 38Q56 28 80 32" fill="none" stroke="#fff3c4" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+</symbol>
+<symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="wai" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.5c0 3.5 2.6 6.5 6.5 6.5l1-1.6-2-1-1 1c-1.2-.5-2.4-1.7-2.9-2.9l1-1-1-2L9 8.5z" fill="currentColor"/></symbol>
+</defs>
+</svg>
+
+<header class="band hero">
+<div class="wrap">
+<div class="top">
+<a class="logo" href="#"><svg viewBox="0 0 120 90" aria-hidden="true"><use href="#emp"/></svg><span id="nombre">Fritos Ramírez</span></a>
+<a class="small" href="#pedido">Mi pedido</a>
+</div>
+<div class="hgrid">
+<div>
+<span class="tag">Pedidos con un día de anticipación</span>
+<h1>Fritos fresquitos desde <span id="desde">$ 2.100</span></h1>
+<p class="lead">Empanadas, arepas, papas rellenas y pasteles de yuca. La carne y el pollo van desmechados. Arma tu pedido aquí y te llega por WhatsApp.</p>
+<div class="cta">
+<a class="btn wa" href="#menu">Armar mi pedido</a>
+<a class="btn ghost" id="waHero" href="https://wa.me/573125362340" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+</div>
+<p class="who">Te atiende Jairo Ramírez · <span style="white-space:nowrap">WhatsApp 312 536 2340</span></p>
+</div>
+<svg class="scene" viewBox="0 0 420 320" role="img" aria-label="Plato con empanada, arepa, papa rellena y pastel de yuca recién fritos">
+<circle cx="210" cy="176" r="150" fill="#ffb81c"/>
+<circle cx="210" cy="176" r="118" fill="#ffc94d"/>
+<g class="steam" fill="none" stroke="#fff6e6" stroke-width="6" stroke-linecap="round">
+<path d="M160 96c-12-14 12-22 0-38"/><path d="M214 84c-12-14 12-22 0-38"/><path d="M268 96c-12-14 12-22 0-38"/>
+</g>
+<ellipse cx="210" cy="292" rx="186" ry="22" fill="#7d150d" opacity=".35"/>
+<ellipse cx="210" cy="262" rx="182" ry="46" fill="#fff6e6"/>
+<ellipse cx="210" cy="254" rx="150" ry="32" fill="#f3e0c2"/>
+<use href="#pap" x="62" y="146" width="140" height="105"/>
+<use href="#are" x="204" y="140" width="172" height="129"/>
+<use href="#emp" x="98" y="176" width="170" height="128"/>
+<use href="#pas" x="244" y="196" width="140" height="105"/>
+</svg>
+</div>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap perks">
+<div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.6 1 2.5 2 2.5 0-2.5-.5-4.5 1-7z"/></svg><h3>Todo fresquito</h3><p>Se prepara para tu pedido, no de un día para otro.</p></div>
+<div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><h3>Carne y pollo desmechado</h3><p>Relleno parejo en cada mordisco.</p></div>
+<div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><h3>Domicilio desde 20 unidades</h3><p>Ideal para reuniones, oficinas y tiendas.</p></div>
+<div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h3>De domingo a domingo</h3><p>El día de descanso lo avisamos con anticipación.</p></div>
+</div>
+</section>
+
+<section class="band" id="menu" style="padding-top:0">
+<div class="wrap">
+<h2>El menú de hoy</h2>
+<div class="chips" id="chips" role="toolbar" aria-label="Filtrar por tipo"></div>
+<div class="grid" id="grid"></div>
+</div>
+</section>
+
+<section class="band" id="pedido" style="padding-top:0">
+<div class="wrap">
+<h2>Tu pedido</h2>
+<div class="order">
+<div class="box">
+<h3>Lo que llevas</h3>
+<ul class="rows" id="rows"></ul>
+<div class="tot"><span id="units">0 unidades</span><b id="total">$ 0</b></div>
+<p class="note" id="note"></p>
+</div>
+<div class="box">
+<h3>Datos de entrega</h3>
+<form id="form" novalidate>
+<label>Nombre<input id="fNom" autocomplete="name" placeholder="¿A nombre de quién?"></label>
+<label>Dirección y barrio<input id="fDir" autocomplete="street-address" placeholder="Calle, número, barrio"></label>
+<div class="two">
+<label>Día de entrega<input id="fDia" type="date"></label>
+<label>Hora aproximada <span>(opcional)</span><input id="fHora" placeholder="Ej: 10 a. m."></label>
+</div>
+<label>Forma de pago<select id="fPago"><option>Efectivo</option><option>Nequi</option><option>Bre-B</option></select></label>
+<label>Notas <span>(opcional)</span><textarea id="fNota" placeholder="Algo que debamos saber"></textarea></label>
+<a class="btn wa" id="send" href="https://wa.me/573125362340" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wai"/></svg>Enviar pedido por WhatsApp</a>
+<p id="msg" role="status"></p>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>Así de fácil</h2>
+<ol class="steps">
+<li><b>Elige tus fritos</b>Pon la cantidad de cada uno en el menú.</li>
+<li><b>Envía el pedido un día antes</b>Llena tus datos y mándalo por WhatsApp.</li>
+<li><b>Recibe y paga</b>Te llega fresquito. Pagas en efectivo, Nequi o Bre-B.</li>
+</ol>
+</div>
+</section>
+
+<section class="band info">
+<div class="wrap igrid">
+<div>
+<h2>Ten en cuenta</h2>
+<ul class="rules">
+<li><svg aria-hidden="true"><use href="#ok"/></svg>La carne y el pollo van desmechados.</li>
+<li><svg aria-hidden="true"><use href="#ok"/></svg>Los pedidos se toman con un día de anticipación.</li>
+<li><svg aria-hidden="true"><use href="#ok"/></svg>Enviamos pedidos de 20 unidades en adelante.</li>
+<li><svg aria-hidden="true"><use href="#ok"/></svg>Todo es fresquito.</li>
+<li><svg aria-hidden="true"><use href="#ok"/></svg>No se hacen cambios, excepto por algún defecto de fábrica.</li>
+</ul>
+<div class="hrs">
+<h3 style="font-size:26px">Horario</h3>
+<p>Trabajamos de domingo a domingo. El día que se descansa se avisa con anticipación.</p>
+</div>
+</div>
+<div>
+<h2>Medios de pago</h2>
+<div class="pay">
+<div class="pm"><div><b>Efectivo</b><span>Al recibir tu pedido</span></div></div>
+<div class="pm"><div><b>Nequi</b><span id="nequi">312 536 2340</span></div><button class="cp" data-copy="3125362340">Copiar</button></div>
+<div class="pm"><div><b>Bre-B · llave</b><span id="breb">312 536 2340</span></div><button class="cp" data-copy="3125362340">Copiar</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band news">
+<div class="wrap">
+<div><h2 style="margin:0">¿Tuviste alguna novedad?</h2><p>Escríbenos. Es importante para nosotros y para la calidad del producto.</p></div>
+<a class="btn wa" id="waNews" href="https://wa.me/573125362340" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wai"/></svg>Contarnos</a>
+</div>
+</section>
+
+<footer>
+<p>Fritos Ramírez · Fritos fresquitos por encargo</p>
+<p>WhatsApp, Nequi y Bre-B: 312 536 2340</p>
+</footer>
+
+<div class="bar" id="bar" aria-live="polite">
+<div><b id="barT">$ 0</b><small id="barU">0 unidades</small></div>
+<a class="btn" href="#pedido">Ver pedido</a>
+</div>
+
+<script>
+{
+// ===== CONFIGURACIÓN: cambia aquí número, mínimo y productos =====
+const WA = '573125362340';   // WhatsApp con indicativo 57
+const MIN = 20;              // unidades mínimas para domicilio
+const CATS = [['all','Todos'],['emp','Empanadas'],['are','Arepas'],['pap','Papas y pasteles']];
+// c = categoría, s = dibujo (emp, are, pap, pas), f = foto opcional, ej: 'fotos/papa.jpg'
+const P = [
+ {id:'e1',c:'emp',n:'Empanada de arroz con carne',d:'Arroz y carne desmechada',p:2200,f:'fotos/emp-carne.jpg'},
+ {id:'e2',c:'emp',n:'Empanada de arroz con pollo',d:'Arroz y pollo desmechado',p:2200,f:'fotos/emp-amarilla-1.jpg'},
+ {id:'e3',c:'emp',n:'Empanada mixta de arroz',d:'Carne, pollo, arroz y huevo picado',p:2200,f:'fotos/emp-amarilla-2.jpg'},
+ {id:'e4',c:'emp',n:'Empanada de solo carne',d:'Carne desmechada',p:2500,f:'fotos/emp-carne.jpg'},
+ {id:'e5',c:'emp',n:'Empanada de solo pollo',d:'Pollo desmechado',p:2500,f:'fotos/emp-amarilla-1.jpg'},
+ {id:'e6',c:'emp',n:'Empanada mixta',d:'Carne, pollo y huevo picado',p:2500,f:'fotos/emp-amarilla-2.jpg'},
+ {id:'a1',c:'are',n:'Arepa de huevo',d:'Con huevo adentro',p:2400},
+ {id:'a2',c:'are',n:'Arepa de carne y huevo',d:'Carne desmechada y huevo',p:2800},
+ {id:'a3',c:'are',n:'Arepa de pollo y huevo',d:'Pollo desmechado y huevo',p:2800},
+ {id:'a4',c:'are',n:'Arepa mixta',d:'Carne, pollo y huevo',p:2900},
+ {id:'p1',c:'pap',s:'pap',n:'Papa rellena de carne',d:'Carne desmechada',p:2100,f:'fotos/papa-carne.jpg'},
+ {id:'p2',c:'pap',s:'pap',n:'Papa rellena de huevo',d:'Con huevo entero',p:2500,f:'fotos/papa-huevo.jpg'},
+ {id:'p3',c:'pap',s:'pas',n:'Pastel de yuca',d:'Masa de yuca',p:2200}
+];
+// =================================================================
+const $ = s => document.querySelector(s);
+const fmt = n => '$ ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const waLink = t => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem('fritos-pedido') || '{}') || {}; } catch (e) { cart = {}; }
+let cat = 'all';
+const save = () => { try { localStorage.setItem('fritos-pedido', JSON.stringify(cart)); } catch (e) {} };
+
+function chips() {
+  $('#chips').innerHTML = CATS.map(([k, l]) => {
+    const c = k === 'all' ? P.length : P.filter(p => p.c === k).length;
+    return `<button class="chip" data-k="${k}" aria-pressed="${k === cat}">${l}<b>${c}</b></button>`;
+  }).join('');
+}
+function card(p) {
+  const q = cart[p.id] || 0, n = esc(p.n);
+  const pic = p.f ? `<img src="${esc(p.f)}" alt="${n}" loading="lazy">`
+    : `<svg viewBox="0 0 120 90" role="img" aria-label="${n}"><use href="#${p.s || p.c}"/></svg>`;
+  return `<article class="item${q ? ' on' : ''}" data-id="${p.id}"><div class="ph t-${p.c}">${pic}${q ? `<span class="qb">${q}</span>` : ''}</div>
+  <div class="ib"><h3>${n}</h3><p class="d">${esc(p.d)}</p><p class="pr">${fmt(p.p)}</p>
+  <div class="step"><button type="button" class="m" aria-label="Quitar uno">−</button><input type="number" inputmode="numeric" min="0" value="${q}" aria-label="Cantidad de ${n}"><button type="button" class="pl" aria-label="Agregar uno">+</button></div></div></article>`;
+}
+function grid() { $('#grid').innerHTML = P.filter(p => cat === 'all' || p.c === cat).map(card).join(''); }
+
+function set(id, q) {
+  q = Math.max(0, Math.min(999, parseInt(q, 10) || 0));
+  if (q) cart[id] = q; else delete cart[id];
+  save();
+  const el = document.querySelector(`.item[data-id="${id}"]`);
+  if (el) {
+    const inp = el.querySelector('input');
+    if (document.activeElement !== inp) inp.value = q;
+    el.classList.toggle('on', q > 0);
+    let b = el.querySelector('.qb');
+    if (q && !b) { b = document.createElement('span'); b.className = 'qb'; el.querySelector('.ph').append(b); }
+    if (b) q ? (b.textContent = q) : b.remove();
+  }
+  summary();
+}
+
+function totals() {
+  const items = P.filter(p => cart[p.id] > 0).map(p => ({...p, q: cart[p.id]}));
+  return { items, u: items.reduce((a, i) => a + i.q, 0), t: items.reduce((a, i) => a + i.q * i.p, 0) };
+}
+function fecha(v) {
+  if (!v) return '';
+  const [y, m, d] = v.split('-').map(Number);
+  try { return new Date(y, m - 1, d).toLocaleDateString('es-CO', {weekday: 'long', day: 'numeric', month: 'long'}); }
+  catch (e) { return v; }
+}
+function message() {
+  const {items, u, t} = totals();
+  const L = ['¡Hola Jairo! Quiero hacer este pedido:', ''];
+  items.forEach(i => L.push(`• ${i.q} × ${i.n} — ${fmt(i.q * i.p)}`));
+  L.push('', `Total: ${u} unidades — ${fmt(t)}`, '');
+  const v = id => $(id).value.trim();
+  if (v('#fNom')) L.push('Nombre: ' + v('#fNom'));
+  if (v('#fDir')) L.push('Dirección: ' + v('#fDir'));
+  if (v('#fDia')) L.push('Entrega: ' + fecha(v('#fDia')) + (v('#fHora') ? ', ' + v('#fHora') : ''));
+  else if (v('#fHora')) L.push('Hora: ' + v('#fHora'));
+  L.push('Pago: ' + $('#fPago').value);
+  if (v('#fNota')) L.push('Notas: ' + v('#fNota'));
+  return L.join('\n');
+}
+function summary() {
+  const {items, u, t} = totals();
+  $('#rows').innerHTML = items.length ? items.map(i =>
+    `<li><div><b>${esc(i.n)}</b><small>${i.q} × ${fmt(i.p)}</small></div><span class="sub">${fmt(i.q * i.p)}</span><button type="button" data-del="${i.id}" aria-label="Quitar ${esc(i.n)}">×</button></li>`).join('')
+    : '<li style="display:block;border:0"><p class="empty">Aún no has agregado fritos. Elige las cantidades en el menú.</p></li>';
+  const us = u === 1 ? '1 unidad' : u + ' unidades';
+  $('#units').textContent = us; $('#total').textContent = fmt(t);
+  $('#barU').textContent = us; $('#barT').textContent = fmt(t);
+  $('#bar').classList.toggle('show', u > 0);
+  const n = $('#note');
+  if (!u) { n.className = 'note'; n.textContent = `El domicilio es para pedidos de ${MIN} unidades en adelante.`; }
+  else if (u < MIN) { n.className = 'note'; n.textContent = `Te faltan ${MIN - u} unidades para el domicilio (mínimo ${MIN}).`; }
+  else { n.className = 'note ok'; n.textContent = 'Tu pedido ya cumple el mínimo para domicilio.'; }
+  $('#send').href = waLink(message());
+}
+
+// eventos
+$('#chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  cat = b.dataset.k; chips(); grid();
+});
+$('#grid').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const id = b.closest('.item').dataset.id, q = cart[id] || 0;
+  set(id, b.classList.contains('pl') ? q + 1 : q - 1);
+});
+$('#grid').addEventListener('input', e => {
+  if (e.target.matches('input')) set(e.target.closest('.item').dataset.id, e.target.value);
+});
+$('#grid').addEventListener('focusout', e => {
+  if (e.target.matches('input')) e.target.value = cart[e.target.closest('.item').dataset.id] || 0;
+});
+$('#rows').addEventListener('click', e => {
+  const b = e.target.closest('[data-del]'); if (b) set(b.dataset.del, 0);
+});
+$('#form').addEventListener('input', () => { $('#send').href = waLink(message()); $('#msg').textContent = ''; });
+$('#form').addEventListener('submit', e => e.preventDefault());
+$('#send').addEventListener('click', e => {
+  const {u} = totals();
+  if (!u) { e.preventDefault(); $('#msg').textContent = 'Primero agrega al menos un frito desde el menú.'; return; }
+  if (!$('#fNom').value.trim() || !$('#fDir').value.trim()) {
+    e.preventDefault(); $('#msg').textContent = 'Escribe tu nombre y dirección para enviar el pedido.'; return;
+  }
+  $('#send').href = waLink(message());
+});
+document.querySelectorAll('.cp').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = '¡Copiado!'; }
+  catch (e) { b.textContent = b.dataset.copy; }
+  setTimeout(() => { b.textContent = 'Copiar'; }, 2000);
+}));
+
+// inicio
+const tm = new Date(); tm.setDate(tm.getDate() + 1);
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+$('#fDia').min = iso(tm); $('#fDia').value = iso(tm);
+$('#desde').textContent = fmt(Math.min(...P.map(p => p.p)));
+$('#waHero').href = waLink('¡Hola Jairo! Quiero información sobre los fritos.');
+$('#waNews').href = waLink('¡Hola Jairo! Quiero contarles una novedad con mi pedido:');
+chips(); grid(); summary();
+}
+</script>
+</body>
+</html>
